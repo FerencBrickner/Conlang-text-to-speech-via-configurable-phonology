@@ -1,0 +1,41 @@
+# Esperanto's five vowel phonemes have no contrastive length.
+# The IPA uses broad /e/ and /o/; their phonetic height can vary.
+# The 'short' value denotes absence of a phonemic length marker, not fixed duration.
+# Adjacent vowel letters are distinct syllable nuclei; J and Ŭ are glides.
+# Source: https://bertilow.com/pmeg/skribo_elparolo/elparolo/bazaj_reguloj.html
+
+vowels:
+  - graphemes: ["A", "a"]
+    ipa: "a"
+    height: open
+    backness: central
+    rounded: false
+    length: short
+
+  - graphemes: ["E", "e"]
+    ipa: "e"
+    height: close-mid
+    backness: front
+    rounded: false
+    length: short
+
+  - graphemes: ["I", "i"]
+    ipa: "i"
+    height: close
+    backness: front
+    rounded: false
+    length: short
+
+  - graphemes: ["O", "o"]
+    ipa: "o"
+    height: close-mid
+    backness: back
+    rounded: true
+    length: short
+
+  - graphemes: ["U", "u"]
+    ipa: "u"
+    height: close
+    backness: back
+    rounded: true
+    length: short

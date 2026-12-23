@@ -1,0 +1,37 @@
+# Esperanto prosody.
+# Primary stress falls on the penultimate vowel in polysyllabic words.
+# Elided final -o retains the original stress; that exception requires separate implementation.
+# J and Ŭ do not count as syllable nuclei.
+# Source: https://bertilow.com/pmeg/skribo_elparolo/elparolo/bazaj_reguloj.html
+
+prosody:
+  syllable_structure:
+    pattern: "C*VC*"
+    minimum_onset_consonants: 0
+    maximum_onset_consonants: null
+    vowels_per_syllable: 1
+    minimum_coda_consonants: 0
+    maximum_coda_consonants: null
+
+  lexical_stress: penultimate
+  lexical_tone: false
+
+  # Provisional speech synthesis defaults, not mandatory linguistic rules.
+  base_pitch_hz: null
+  pitch_range_semitones: null
+  speech_rate_wpm: 150
+  speech_duration_multiplier: 1.0
+
+  intonation:
+    declarative: falling
+    interrogative: rising
+    exclamatory: null
+
+  pauses_ms:
+    comma: 300
+    full_stop: 400
+    question_mark: 400
+    exclamation_mark: 400
+
+  adjacent_vowels: separate
+  consonant_gemination: preserve

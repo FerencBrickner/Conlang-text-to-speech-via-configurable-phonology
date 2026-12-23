@@ -24,7 +24,8 @@ PIPER_HUNGARIAN_IPA_ADAPTATIONS: Final[dict[str, str]] = {
     "d͡z": "dz",
     "d͡ʒ": "dʒ",
     "t̪": "t",
-    "d̪": "d"
+    "d̪": "d",
+    "w": "u"
 }
 
 

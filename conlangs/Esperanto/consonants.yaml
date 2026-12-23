@@ -1,0 +1,143 @@
+# Esperanto consonants in standard orthography.
+# Uppercase and lowercase graphemes share a phonemic representation.
+# The glides J and Ŭ do not constitute independent syllable nuclei.
+# Source: https://bertilow.com/pmeg/skribo_elparolo/elparolo/bazaj_reguloj.html
+
+consonants:
+  - graphemes: ["B", "b"]
+    ipa: "b"
+    place: bilabial
+    manner: plosive
+    voiced: true
+
+  - graphemes: ["C", "c"]
+    ipa: "t͡s"
+    place: alveolar
+    manner: affricate
+    voiced: false
+
+  - graphemes: ["Ĉ", "ĉ"]
+    ipa: "t͡ʃ"
+    place: postalveolar
+    manner: affricate
+    voiced: false
+
+  - graphemes: ["D", "d"]
+    ipa: "d"
+    place: alveolar
+    manner: plosive
+    voiced: true
+
+  - graphemes: ["F", "f"]
+    ipa: "f"
+    place: labiodental
+    manner: fricative
+    voiced: false
+
+  - graphemes: ["G", "g"]
+    ipa: "ɡ"
+    place: velar
+    manner: plosive
+    voiced: true
+
+  - graphemes: ["Ĝ", "ĝ"]
+    ipa: "d͡ʒ"
+    place: postalveolar
+    manner: affricate
+    voiced: true
+
+  - graphemes: ["H", "h"]
+    ipa: "h"
+    place: glottal
+    manner: fricative
+    voiced: false
+
+  - graphemes: ["Ĥ", "ĥ"]
+    ipa: "x"
+    place: velar
+    manner: fricative
+    voiced: false
+
+  - graphemes: ["J", "j"]
+    ipa: "j"
+    place: palatal
+    manner: approximant
+    voiced: true
+
+  - graphemes: ["Ĵ", "ĵ"]
+    ipa: "ʒ"
+    place: postalveolar
+    manner: fricative
+    voiced: true
+
+  - graphemes: ["K", "k"]
+    ipa: "k"
+    place: velar
+    manner: plosive
+    voiced: false
+
+  - graphemes: ["L", "l"]
+    ipa: "l"
+    place: alveolar
+    manner: lateral_approximant
+    voiced: true
+
+  - graphemes: ["M", "m"]
+    ipa: "m"
+    place: bilabial
+    manner: nasal
+    voiced: true
+
+  - graphemes: ["N", "n"]
+    ipa: "n"
+    place: alveolar
+    manner: nasal
+    voiced: true
+
+  - graphemes: ["P", "p"]
+    ipa: "p"
+    place: bilabial
+    manner: plosive
+    voiced: false
+
+  - graphemes: ["R", "r"]
+    ipa: "r"
+    place: alveolar
+    manner: trill
+    voiced: true
+
+  - graphemes: ["S", "s"]
+    ipa: "s"
+    place: alveolar
+    manner: fricative
+    voiced: false
+
+  - graphemes: ["Ŝ", "ŝ"]
+    ipa: "ʃ"
+    place: postalveolar
+    manner: fricative
+    voiced: false
+
+  - graphemes: ["T", "t"]
+    ipa: "t"
+    place: alveolar
+    manner: plosive
+    voiced: false
+
+  - graphemes: ["Ŭ", "ŭ"]
+    ipa: "w"
+    place: labial_velar
+    manner: approximant
+    voiced: true
+
+  - graphemes: ["V", "v"]
+    ipa: "v"
+    place: labiodental
+    manner: fricative
+    voiced: true
+
+  - graphemes: ["Z", "z"]
+    ipa: "z"
+    place: alveolar
+    manner: fricative
+    voiced: true

@@ -122,3 +122,75 @@ def test_wuzsu_hail_mary() -> None:
     )
 
     assert actual_ipa_representation == expected_ipa_representation
+
+
+def test_esperanto_lords_prayer() -> None:
+    """Verify the IPA transcription of the Lord's Prayer in Esperanto."""
+
+    input_text: str = (
+        "Patro nia, kiu estas en la ĉielo, "
+        "sanktigata estu Via nomo. "
+        "Venu Via regno. "
+        "Fariĝu Via volo, "
+        "kiel en la ĉielo, tiel ankaŭ sur la tero. "
+        "Nian panon ĉiutagan donu al ni hodiaŭ. "
+        "Kaj pardonu al ni niajn ŝuldojn, "
+        "kiel ankaŭ ni pardonas al niaj ŝuldantoj. "
+        "Kaj ne konduku nin en tenton, "
+        "sed liberigu nin de la malbono. "
+        "Amen."
+    )
+
+    expected_ipa_representation: str = (
+        "patro nia, kiu estas en la t͡ʃielo, "
+        "sanktiɡata estu via nomo. "
+        "venu via reɡno. "
+        "farid͡ʒu via volo, "
+        "kiel en la t͡ʃielo, tiel ankaw sur la tero. "
+        "nian panon t͡ʃiutaɡan donu al ni hodiaw. "
+        "kaj pardonu al ni niajn ʃuldojn, "
+        "kiel ankaw ni pardonas al niaj ʃuldantoj. "
+        "kaj ne konduku nin en tenton, "
+        "sed liberiɡu nin de la malbono. "
+        "amen."
+    )
+
+    actual_ipa_representation: str = generate_ipa_representation(
+        language_name="Esperanto",
+        input_text=input_text
+    )
+
+    assert actual_ipa_representation == expected_ipa_representation
+
+
+def test_esperanto_hail_mary() -> None:
+    """Verify the IPA transcription of the Hail Mary in Esperanto."""
+
+    input_text: str = (
+        "Saluton, Maria, gracoplena. "
+        "La Sinjoro estas kun vi. "
+        "Benata vi estas inter la virinoj, "
+        "kaj benata estas la frukto de via sino, Jesuo. "
+        "Sankta Maria, Dipatrino, "
+        "preĝu por ni pekuloj "
+        "nun kaj en la horo de nia morto. "
+        "Amen."
+    )
+
+    expected_ipa_representation: str = (
+        "saluton, maria, ɡrat͡soplena. "
+        "la sinjoro estas kun vi. "
+        "benata vi estas inter la virinoj, "
+        "kaj benata estas la frukto de via sino, jesuo. "
+        "sankta maria, dipatrino, "
+        "pred͡ʒu por ni pekuloj "
+        "nun kaj en la horo de nia morto. "
+        "amen."
+    )
+
+    actual_ipa_representation: str = generate_ipa_representation(
+        language_name="Esperanto",
+        input_text=input_text
+    )
+
+    assert actual_ipa_representation == expected_ipa_representation

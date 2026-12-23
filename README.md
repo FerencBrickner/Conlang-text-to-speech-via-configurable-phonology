@@ -15,3 +15,8 @@ Currently only supporting conclangs whose phonology is a subset of Hungarian pho
 ```bash
 python -m pip install -r requirements.txt
 ```
+
+## Example usage
+```bash
+python main.py --language WŰZSŰ --input sample_text_1_lords_prayer.txt
+```

@@ -1,3 +1,5 @@
+[![Tests](https://github.com/FerencBrickner/Conlang-text-to-speech-via-configurable-phonology/actions/workflows/tests.yml/badge.svg)](https://github.com/FerencBrickner/Conlang-text-to-speech-via-configurable-phonology/actions/workflows/tests.yml)
+
 # Conlang Text-to-Speech via Configurable Phonology
 
 A small Python CLI application for reading constructed languages aloud,

@@ -1,0 +1,163 @@
+# WŰZSŰ consonants
+
+consonants:
+  - graphemes: ["B"]
+    ipa: "b"
+    place: bilabial
+    manner: plosive
+    voiced: true
+
+  - graphemes: ["C"]
+    ipa: "t͡s"
+    place: alveolar
+    manner: affricate
+    voiced: false
+
+  - graphemes: ["CS"]
+    ipa: "t͡ʃ"
+    place: postalveolar
+    manner: affricate
+    voiced: false
+
+  - graphemes: ["D"]
+    ipa: "d̪"
+    place: dental
+    manner: plosive
+    voiced: true
+
+  - graphemes: ["DZ"]
+    ipa: "d͡z"
+    place: alveolar
+    manner: affricate
+    voiced: true
+
+  - graphemes: ["DZS"]
+    ipa: "d͡ʒ"
+    place: postalveolar
+    manner: affricate
+    voiced: true
+
+  - graphemes: ["F"]
+    ipa: "f"
+    place: labiodental
+    manner: fricative
+    voiced: false
+
+  - graphemes: ["G"]
+    ipa: "ɡ"
+    place: velar
+    manner: plosive
+    voiced: true
+
+  - graphemes: ["GY"]
+    ipa: "ɟ"
+    place: palatal
+    manner: plosive
+    voiced: true
+
+  - graphemes: ["H"]
+    ipa: "h"
+    place: glottal
+    manner: fricative
+    voiced: false
+
+  - graphemes: ["J", "Y", "LY"]
+    ipa: "j"
+    place: palatal
+    manner: approximant
+    voiced: true
+
+  - graphemes: ["K"]
+    ipa: "k"
+    place: velar
+    manner: plosive
+    voiced: false
+
+  - graphemes: ["L"]
+    ipa: "l"
+    place: alveolar
+    manner: lateral_approximant
+    voiced: true
+
+  - graphemes: ["M"]
+    ipa: "m"
+    place: bilabial
+    manner: nasal
+    voiced: true
+
+  - graphemes: ["N"]
+    ipa: "n"
+    place: alveolar
+    manner: nasal
+    voiced: true
+
+  - graphemes: ["NY"]
+    ipa: "ɲ"
+    place: palatal
+    manner: nasal
+    voiced: true
+
+  - graphemes: ["P"]
+    ipa: "p"
+    place: bilabial
+    manner: plosive
+    voiced: false
+
+  - graphemes: ["R"]
+    ipa: "r"
+    place: alveolar
+    manner: trill
+    voiced: true
+
+  - graphemes: ["S"]
+    ipa: "ʃ"
+    place: postalveolar
+    manner: fricative
+    sibilant: true
+    voiced: false
+
+  - graphemes: ["SZ"]
+    ipa: "s"
+    place: alveolar
+    manner: fricative
+    sibilant: true
+    voiced: false
+
+  - graphemes: ["T"]
+    ipa: "t̪"
+    place: dental
+    manner: plosive
+    voiced: false
+
+  - graphemes: ["TY"]
+    ipa: "c"
+    place: palatal
+    manner: plosive
+    voiced: false
+
+  - graphemes: ["V", "W"]
+    ipa: "v"
+    place: labiodental
+    manner: fricative
+    voiced: true
+
+  # X represents two consonant phonemes, not a single consonant sound.
+  - graphemes: ["X"]
+    ipa: "ks"
+    components: ["k", "s"]
+    manner: cluster
+    voiced: false
+
+  - graphemes: ["Z"]
+    ipa: "z"
+    place: alveolar
+    manner: fricative
+    sibilant: true
+    voiced: true
+
+  - graphemes: ["ZS"]
+    ipa: "ʒ"
+    place: postalveolar
+    manner: fricative
+    sibilant: true
+    voiced: true

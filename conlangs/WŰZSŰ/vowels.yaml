@@ -1,0 +1,52 @@
+# WŰZSŰ vowel inventory
+# The long-vowel IPA mark ː expresses phonemic length, not an absolute duration.
+
+vowels:
+  - graphemes: ["Ü"]
+    ipa: "y"
+    height: close
+    backness: front
+    rounded: true
+    length: short
+
+  - graphemes: ["Ű"]
+    ipa: "yː"
+    height: close
+    backness: front
+    rounded: true
+    length: long
+
+  - graphemes: ["Ø"]
+    ipa: "øː"
+    height: close-mid
+    backness: front
+    rounded: true
+    length: long
+
+  - graphemes: ["Ē"]
+    ipa: "eː"
+    height: close-mid
+    backness: front
+    rounded: false
+    length: long
+
+  - graphemes: ["Ā"]
+    ipa: "aː"
+    height: open
+    backness: front
+    rounded: false
+    length: long
+
+  - graphemes: ["Ó"]
+    ipa: "oː"
+    height: close-mid
+    backness: back
+    rounded: true
+    length: long
+
+  - graphemes: ["Ú"]
+    ipa: "uː"
+    height: close
+    backness: back
+    rounded: true
+    length: long

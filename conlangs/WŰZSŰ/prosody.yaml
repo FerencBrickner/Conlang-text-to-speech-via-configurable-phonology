@@ -1,0 +1,31 @@
+# WŰZSŰ prosody
+
+prosody:
+  syllable_structure:
+    pattern: "C{0,3}VC{0,3}"
+    minimum_onset_consonants: 0
+    maximum_onset_consonants: 3
+    vowels_per_syllable: 1
+    minimum_coda_consonants: 0
+    maximum_coda_consonants: 3
+
+  lexical_stress: initial
+  lexical_tone: false
+  base_pitch_hz: null
+  pitch_range_semitones: null
+  speech_rate_wpm: 150
+
+  intonation:
+    declarative: falling
+    interrogative: rising
+    exclamatory: null
+
+  speech_duration_multiplier: 1.25
+
+  pauses_ms:
+    comma: 200
+    full_stop: 400
+    question_mark: 400
+    exclamation_mark: 400
+  adjacent_vowels: separate
+  consonant_gemination: null

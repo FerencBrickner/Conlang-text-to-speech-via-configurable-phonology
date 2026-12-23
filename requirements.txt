@@ -1,0 +1,10 @@
+# Speech synthesis
+espeakng-loader
+piper-tts==1.9.2
+
+# Language configuration
+PyYAML
+
+# Unit testing and code coverage
+pytest
+pytest-cov

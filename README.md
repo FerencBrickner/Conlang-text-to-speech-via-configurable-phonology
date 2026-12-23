@@ -1,4 +1,4 @@
-[![Tests](https://github.com/FerencBrickner/Conlang-text-to-speech-via-configurable-phonology/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/FerencBrickner/Conlang-text-to-speech-via-configurable-phonology/actions/workflows/tests.yml)
+[![Tests](https://github.com/FerencBrickner/Conlang-text-to-speech-via-configurable-phonology/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/FerencBrickner/Conlang-text-to-speech-via-configurable-phonology/actions/workflows/tests.yml)
 
 # Conlang Text-to-Speech via Configurable Phonology
 

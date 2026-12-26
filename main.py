@@ -11,62 +11,11 @@ import os
 import espeakng_loader
 import yaml
 import wave
-from typing import Final
 from exceptions import *
 import json
 from piper_tts import PiperVoice, SynthesisConfig
 import re
-
-
-PIPER_HUNGARIAN_IPA_ADAPTATIONS: Final[dict[str, str]] = {
-    "t͡s": "ts",
-    "t͡ʃ": "tʃ",
-    "d͡z": "dz",
-    "d͡ʒ": "dʒ",
-    "t̪": "t",
-    "d̪": "d",
-    "w": "u"
-}
-
-
-IPA_TO_ESPEAK_NG_HUNGARIAN: Final[dict[str, str]] = {
-    # Consonants
-    "b": "b",
-    "t͡s": "ts",
-    "t͡ʃ": "tS",
-    "d̪": "d",
-    "d͡z": "dz",
-    "d͡ʒ": "dZ",
-    "f": "f",
-    "ɡ": "g",
-    "ɟ": "J",
-    "h": "h",
-    "j": "j",
-    "k": "k",
-    "l": "l",
-    "m": "m",
-    "n": "n",
-    "ɲ": "n^",
-    "p": "p",
-    "r": "R2",
-    "ʃ": "S",
-    "s": "s",
-    "t̪": "t",
-    "c": "c",
-    "v": "v",
-    "z": "z",
-    "ʒ": "Z",
-
-    # Vowels
-    "y": "y",
-    "yː": "y:",
-    "øː": "Y:",
-    "eː": "e:",
-    "aː": "a:",
-    "oː": "o:",
-    "uː": "u:"
-}
-
+from precomputed_conversions import *
 
 @contextmanager
 def log_step(*, step_description: str) -> Iterator[None]:
@@ -376,7 +325,7 @@ def convert_phonemes_to_piper_notation(
     vowel_configuration: YamlConfiguration,
     prosody_configuration: YamlConfiguration
 ) -> str:
-
+    """convert phonemes to piper notation"""
     "Extract the vowel inventory"
     vowel_definitions: list[YamlConfiguration] = cast(
         list[YamlConfiguration],
@@ -689,8 +638,7 @@ def synthesize_phonemic_representation(
         "Define the audio retrieval callback"
         def collect_audio_samples(
             sample_address: int | None,
-            sample_count: int,
-            event_address: int | None
+            sample_count: int
         ) -> int:
 
             if sample_address and sample_count > 0:
@@ -747,7 +695,7 @@ def generate_wav_file(
     audio_samples: bytes,
     output_file_path: Path
 ) -> None:
-
+    """Generate wav file"""
     "Define the audio format"
     number_of_channels: int = 1
     sample_width_in_bytes: int = 2

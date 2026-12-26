@@ -20,3 +20,8 @@ python -m pip install -r requirements.txt
 ```bash
 python main.py --language WŰZSŰ --input sample_text_1_lords_prayer.txt
 ```
+
+## Example usage with specifying backend via a flag
+```bash
+python main.py --language WŰZSŰ --input sample_text_1_lords_prayer.txt --backend piper
+```

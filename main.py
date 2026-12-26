@@ -6,16 +6,14 @@ from pathlib import Path
 from typing import TypeAlias
 from typing import cast
 from unicodedata import category, normalize
-import ctypes
-import os
-import espeakng_loader
 import yaml
 import wave
 from exceptions import *
 import json
 from piper_tts import PiperVoice, SynthesisConfig
 import re
-from precomputed_conversions import *
+from precomputed_conversions import PIPER_HUNGARIAN_IPA_ADAPTATIONS
+
 
 @contextmanager
 def log_step(*, step_description: str) -> Iterator[None]:
@@ -383,50 +381,6 @@ def convert_phonemes_to_piper_notation(
     return " ".join(normalized_phonemic_representation.split())
 
 
-def convert_phonemes_to_espeak_ng_notation(
-    *,
-    phonemic_representation: list[str]
-) -> str:
-    """Convert phonemes to espeak ng notation"""
-    "Initialize the backend-specific representation"
-    espeak_text_parts: list[str] = []
-    current_phoneme_word: list[str] = []
-
-    "Convert individual phonemes"
-    for phoneme in phonemic_representation:
-
-        if phoneme in IPA_TO_ESPEAK_NG_HUNGARIAN:
-            current_phoneme_word.append(
-                IPA_TO_ESPEAK_NG_HUNGARIAN[phoneme]
-            )
-
-        elif phoneme.isspace() or (
-            len(phoneme) == 1 and category(phoneme).startswith("P")
-        ):
-            "Finalize the current word and preserve punctuation"
-            if current_phoneme_word:
-                espeak_text_parts.append(
-                    "[[" + "|".join(current_phoneme_word) + "]]"
-                )
-                current_phoneme_word.clear()
-
-            espeak_text_parts.append(phoneme)
-
-        else:
-            raise UnsupportedESpeakNGPhonemeException(
-                f"Unsupported phoneme: {phoneme!r}"
-            )
-
-    "Finalize the last word"
-    if current_phoneme_word:
-        espeak_text_parts.append(
-            "[[" + "|".join(current_phoneme_word) + "]]"
-        )
-
-    "Return the backend-specific representation"
-    return "".join(espeak_text_parts)
-
-
 def synthesize_phonemic_representation_with_piper(
     *,
     piper_phoneme_text: str,
@@ -564,130 +518,6 @@ def synthesize_phonemic_representation_with_piper(
 
     "Return the sample rate and audio samples"
     return sample_rate, b"".join(audio_chunks)
-
-
-def synthesize_phonemic_representation(
-    phonemic_representation: list[str]
-) -> tuple[int, bytes]:
-    """Synthesize the phonemic representation"""
-    "Convert the phonemic representation to eSpeak NG notation"
-    espeak_text: str = convert_phonemes_to_espeak_ng_notation(
-        phonemic_representation=phonemic_representation
-    )
-
-    encoded_espeak_text: bytes = espeak_text.encode("utf-8")
-
-    "Load the native speech synthesis library"
-    espeak_library: ctypes.CDLL | None = espeakng_loader.load_library()
-
-    if espeak_library is None:
-        raise ESpeakNGLibraryLoadingException(
-            "Could not load eSpeak NG."
-        )
-
-    "Declare the native function signatures"
-    espeak_library.espeak_Initialize.argtypes = [
-        ctypes.c_int, ctypes.c_int, ctypes.c_char_p, ctypes.c_int
-    ]
-    espeak_library.espeak_Initialize.restype = ctypes.c_int
-
-    espeak_library.espeak_SetVoiceByName.argtypes = [ctypes.c_char_p]
-    espeak_library.espeak_SetVoiceByName.restype = ctypes.c_int
-
-    espeak_library.espeak_Synth.argtypes = [
-        ctypes.c_char_p,
-        ctypes.c_size_t,
-        ctypes.c_uint,
-        ctypes.c_int,
-        ctypes.c_uint,
-        ctypes.c_uint,
-        ctypes.POINTER(ctypes.c_uint),
-        ctypes.c_void_p
-    ]
-    espeak_library.espeak_Synth.restype = ctypes.c_int
-
-    espeak_library.espeak_Terminate.argtypes = []
-    espeak_library.espeak_Terminate.restype = ctypes.c_int
-
-    "Locate the eSpeak NG language data"
-    data_directory: Path = Path(espeakng_loader.get_data_path()).parent
-
-    "Initialize synchronous audio synthesis"
-    sample_rate: int = espeak_library.espeak_Initialize(
-        2,  # Synchronous audio retrieval
-        0,
-        os.fsencode(data_directory),
-        0x8000  # Do not terminate Python on initialization failure
-    )
-
-    if sample_rate <= 0:
-        raise ESpeakNGInitializationException(
-            "Could not initialize eSpeak NG."
-        )
-
-    try:
-        "Select the Hungarian acoustic model"
-        if espeak_library.espeak_SetVoiceByName(b"hu") != 0:
-            raise ESpeakNGVoiceSelectionException(
-                "Could not select the Hungarian voice."
-            )
-
-        "Initialize the audio sample collection"
-        audio_chunks: list[bytes] = []
-
-        "Define the audio retrieval callback"
-        def collect_audio_samples(
-            sample_address: int | None,
-            sample_count: int
-        ) -> int:
-
-            if sample_address and sample_count > 0:
-                audio_chunks.append(
-                    ctypes.string_at(
-                        sample_address,
-                        sample_count * ctypes.sizeof(ctypes.c_short)
-                    )
-                )
-
-            return 0
-
-        "Register the callback"
-        callback_type = ctypes.CFUNCTYPE(
-            ctypes.c_int,
-            ctypes.c_void_p,
-            ctypes.c_int,
-            ctypes.c_void_p
-        )
-
-        audio_callback = callback_type(collect_audio_samples)
-
-        espeak_library.espeak_SetSynthCallback.argtypes = [callback_type]
-        espeak_library.espeak_SetSynthCallback.restype = None
-        espeak_library.espeak_SetSynthCallback(audio_callback)
-
-        "Synthesize the phonemic representation"
-        synthesis_result: int = espeak_library.espeak_Synth(
-            encoded_espeak_text,
-            len(encoded_espeak_text) + 1,
-            0,
-            1,
-            0,
-            0x01 | 0x100,  # UTF-8 and phonemic input
-            None,
-            None
-        )
-
-        if synthesis_result != 0:
-            raise ESpeakNGSynthesisException(
-                f"Speech synthesis failed: {synthesis_result}"
-            )
-
-        "Return the sample rate and raw audio samples"
-        return sample_rate, b"".join(audio_chunks)
-
-    finally:
-        "Release the synthesis resources"
-        espeak_library.espeak_Terminate()
 
 
 def generate_wav_file(

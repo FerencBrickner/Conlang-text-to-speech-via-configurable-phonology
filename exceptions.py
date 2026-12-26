@@ -80,3 +80,7 @@ class UnsupportedPiperPhonemeException(ValueError):
 
 class InvalidPiperAudioFormatException(RuntimeError):
     pass
+
+
+class UnknownKorokoVoice(RuntimeError):
+    pass

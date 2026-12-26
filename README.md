@@ -6,7 +6,9 @@ A small Python CLI application for reading constructed languages aloud,
 with configurable consonant inventories, vowel inventories,
 orthography, and prosody.
 
-The speech synthesis backend is Piper TTS.
+The speech synthesis backend selectable:
+- Piper TTS
+- Kokoro
 
 Currently only supporting conclangs whose phonology is a subset of Hungarian phonology.
 
@@ -15,6 +17,13 @@ Currently only supporting conclangs whose phonology is a subset of Hungarian pho
 ```bash
 python -m pip install -r requirements.txt
 ```
+
+Piper TTS models are part of the repository.
+
+For Kokoro, the models can be downloaded via:
+```bash
+python .\scripts\download_kokoro_models.py
+``` 
 
 ## Example usage
 ```bash

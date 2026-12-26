@@ -1,5 +1,7 @@
 # Speech synthesis
 piper-tts==1.9.2
+onnxruntime
+numpy
 
 # Language configuration
 PyYAML

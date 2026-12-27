@@ -124,6 +124,35 @@ def test_wuzsu_hail_mary() -> None:
     assert actual_ipa_representation == expected_ipa_representation
 
 
+def test_wuzsu_glory_be() -> None:
+    """Verify the IPA transcription of the Glory Be in WŰZSŰ."""
+
+    input_text: str = (
+        "ÓB ŰBLĀ Ø FÜŰZS, "
+        "KØTY Ø GYŰST, "
+        "KØTY Ø SZÚD SĒH, "
+        "LYŰ ÓWÓ SZÚ CŰĀB TYŰ, "
+        "ÓW BØTY, KØTY CÚF SÚS CSØRĒ, "
+        "CÓÓNZ HĀBĒGYØ ZÜZ. ĀMĒN."
+    )
+
+    expected_ipa_representation: str = (
+        "oːb yːblaː øː fyyːʒ, "
+        "køːc øː ɟyːʃt̪, "
+        "køːc øː suːd̪ ʃeːh, "
+        "jyː oːvoː suː t͡syːaːb cyː, "
+        "oːv bøːc, køːc t͡suːf ʃuːʃ t͡ʃøːreː, "
+        "t͡soːoːnz haːbeːɟøː zyz. aːmeːn."
+    )
+
+    actual_ipa_representation: str = generate_ipa_representation(
+        language_name="WŰZSŰ",
+        input_text=input_text
+    )
+
+    assert actual_ipa_representation == expected_ipa_representation
+
+
 def test_esperanto_lords_prayer() -> None:
     """Verify the IPA transcription of the Lord's Prayer in Esperanto."""
 

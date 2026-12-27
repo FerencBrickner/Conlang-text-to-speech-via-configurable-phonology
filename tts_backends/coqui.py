@@ -6,6 +6,7 @@ from math import isfinite
 from pathlib import Path
 import re
 from typing import TYPE_CHECKING
+import os
 
 from exceptions import (
     EmptyAudioSamplesException,
@@ -139,7 +140,7 @@ class CoquiSpeechSynthesisBackend:
 
         logging.info("Loading Coqui model %s. The first use may download it.", MODEL_NAME)
         try:
-            return TTS(model_name=MODEL_NAME, progress_bar=False)
+            return TTS(model_name=MODEL_NAME, progress_bar=True)
         except Exception as error:
             raise CoquiModelLoadingException(
                 f"Could not download or load Coqui model {MODEL_NAME!r}."
@@ -218,8 +219,12 @@ class CoquiSpeechSynthesisBackend:
                 prosody["lexical_stress"]
             )
 
+        "Determine the Coqui model directory"
+        os.environ["TTS_HOME"] = str(project_directory / "models" / "coqui")
+
         "Set VITS duration directly. This model does not use a speed keyword."
         voice = self._voice
+
         if voice.synthesizer is None or voice.synthesizer.tts_model is None:
             raise CoquiModelLoadingException("Coqui did not load a speech synthesis model.")
 

@@ -9,6 +9,7 @@ orthography, and prosody.
 The speech synthesis backend selectable:
 - Piper TTS
 - Kokoro
+- coqui
 
 Currently only supporting conclangs whose phonology is a subset of Hungarian phonology.
 
@@ -19,6 +20,8 @@ python -m pip install -r requirements.txt
 ```
 
 Piper TTS models are part of the repository.
+
+Coqui models are automatically downloaded upon first usage.
 
 For Kokoro, the models can be downloaded via:
 ```bash

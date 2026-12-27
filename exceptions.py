@@ -84,3 +84,23 @@ class InvalidPiperAudioFormatException(RuntimeError):
 
 class UnknownKorokoVoice(RuntimeError):
     pass
+
+
+class UnsupportedCoquiPhonemeException(ValueError):
+    pass
+
+
+class CoquiDependencyException(ImportError):
+    pass
+
+
+class CoquiModelLoadingException(RuntimeError):
+    pass
+
+
+class CoquiSynthesisException(RuntimeError):
+    pass
+
+
+class InvalidCoquiAudioFormatException(RuntimeError):
+    pass

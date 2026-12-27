@@ -2,6 +2,7 @@
 piper-tts==1.9.2
 onnxruntime
 numpy
+coqui-tts[cpu,codec]==0.29.0
 
 # Language configuration
 PyYAML

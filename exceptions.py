@@ -104,3 +104,7 @@ class CoquiSynthesisException(RuntimeError):
 
 class InvalidCoquiAudioFormatException(RuntimeError):
     pass
+
+
+class InvalidKokoroConfigurationException(ValueError):
+    pass

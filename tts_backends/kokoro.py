@@ -7,8 +7,12 @@ from pathlib import Path
 import re
 from typing import TYPE_CHECKING, cast
 from unicodedata import category
+import configparser
 
-from exceptions import EmptyAudioSamplesException, InvalidProsodyDefinitionException, UnknownKorokoVoice
+from exceptions import (EmptyAudioSamplesException,
+    InvalidProsodyDefinitionException,
+    UnknownKorokoVoice,
+    InvalidKokoroConfigurationException)
 
 from .base import YamlConfiguration
 
@@ -19,6 +23,7 @@ if TYPE_CHECKING:
 
 SAMPLE_RATE: int = 24_000
 MAXIMUM_SYMBOL_COUNT: int = 510  # Two of the model's 512 positions are reserved.
+DEFAULT_KOKORO_VOICE: str = "ff_siwis"
 
 KOKORO_AFFRICATES: dict[str, str] = {
     "ts": "ʦ", "tʃ": "ʧ", "dz": "ʣ", "dʒ": "ʤ"
@@ -167,8 +172,52 @@ def get_kokoro_prosody(
 
 
 class KokoroSpeechSynthesisBackend:
-    def __init__(self, *, voice_name: str = "ff_siwis") -> None:
+    def __init__(self, *, voice_name: str | None = None) -> None:
         self.voice_name = voice_name
+
+    def _resolve_voice_name(self, project_directory: Path) -> str:
+        """Determine the Kokoro voice to use for speech synthesis."""
+
+        "Prioritize explicitly supplied voice names"
+        if self.voice_name is not None:
+            return self.voice_name
+
+        "Determine the configuration file path"
+        configuration_file_path: Path = project_directory / "config.ini"
+
+        "Initialize the configuration parser"
+        configuration: configparser.ConfigParser = (
+            configparser.ConfigParser(interpolation=None)
+        )
+
+        try:
+            "Read the configuration file"
+            with configuration_file_path.open(encoding="utf-8-sig") as file:
+                configuration.read_file(file)
+
+            "Extract the selected voice name"
+            voice_name: str = configuration.get(
+                "kokoro",
+                "voice_name"
+            ).strip()
+
+        except FileNotFoundError:
+            return DEFAULT_KOKORO_VOICE
+
+        except (configparser.Error, UnicodeError) as error:
+            raise InvalidKokoroConfigurationException(
+                f"Invalid Kokoro configuration in "
+                f"{configuration_file_path}. {error}"
+            ) from error
+
+        "Reject empty voice names"
+        if not voice_name:
+            raise InvalidKokoroConfigurationException(
+                f"Empty voice_name in [kokoro] in "
+                f"{configuration_file_path}."
+            )
+
+        return voice_name
 
     def synthesize(
         self,
@@ -193,6 +242,9 @@ class KokoroSpeechSynthesisBackend:
             raise EmptyAudioSamplesException("No Kokoro speech segments were provided.")
         speed, pauses = get_kokoro_prosody(prosody_configuration)
 
+        "Determine the selected Kokoro voice"
+        voice_name: str = self._resolve_voice_name(project_directory)
+
         "Load Kokoro only when it is selected"
         model_directory = project_directory / "models" / "kokoro"
         model_path = model_directory / "kokoro-v1.0.onnx"
@@ -207,11 +259,15 @@ class KokoroSpeechSynthesisBackend:
         import onnxruntime as ort
 
         with np.load(voices_path, allow_pickle=False) as voices:
-            if self.voice_name not in voices.files:
+            if voice_name not in voices.files:
                 raise UnknownKorokoVoice(
-                    f"Unknown Kokoro voice {self.voice_name!r}. Available: {voices.files}"
+                    f"Unknown Kokoro voice {voice_name!r}. "
+                    f"Available: {voices.files}"
                 )
-            voice_styles = voices[self.voice_name]
+
+            voice_styles = voices[voice_name]
+
+        logging.info("Selected Kokoro voice: %s", voice_name)
 
         session = ort.InferenceSession(str(model_path), providers=["CPUExecutionProvider"])
         metadata = session.get_modelmeta().custom_metadata_map
